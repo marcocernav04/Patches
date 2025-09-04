@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patches</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'blue-dark': '#0B2545',
+                        'blue-medium': '#134074',
+                        'blue-light': '#8DA9C4',
+                        'gray-light': '#EEF4ED',
+                        'red-primary': '#D72631',
+                        'gray-dark': '#1E1E24'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .hero-gradient {
+            background: linear-gradient(135deg, #0B2545 0%, #134074 50%, #8DA9C4 100%);
+        }
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #D72631;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        .search-input {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' class='h-6 w-6' fill='none' viewBox='0 0 24 24' stroke='%239CA3AF'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z'%3E%3Cpath%3E%3C/svg%3E");
+            background-position: right 1rem center;
+            background-repeat: no-repeat;
+            background-size: 1.5rem;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+    <!-- Header/Navigation -->
+    <header class="bg-blue-dark text-white sticky top-0 z-50 shadow-lg">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <div class="w-10 h-10 bg-red-primary rounded-full flex items-center justify-center">
+                        <i class="fas fa-cogs text-white text-xl"></i>
+                    </div>
+                    <h1 class="text-2xl font-bold">Patches</h1>
+                </div>
+                
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#" class="nav-link">Inicio</a>
+                    <a href="#categorias" class="nav-link">Categorías</a>
+                    <a href="#proveedores" class="nav-link">Proveedores</a>
+                    <a href="#talleres" class="nav-link">Talleres</a>
+                    <a href="#planes" class="nav-link">Planes</a>
+                    <a href="#contacto" class="nav-link">Contacto</a>
+                </nav>
+                
+                <div class="flex items-center space-x-4">
+                    <button class="bg-red-primary hover:bg-red-700 px-4 py-2 rounded-md font-semibold transition-colors">
+                        <i class="fas fa-shopping-cart mr-2"></i>Carrito
+                    </button>
+                    <button class="bg-blue-medium hover:bg-blue-700 px-4 py-2 rounded-md font-semibold transition-colors">
+                        <i class="fas fa-user mr-2"></i>Iniciar Sesión
+                    </button>
+                    <button class="md:hidden text-white">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-gradient text-white py-20">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0">
+                    <h2 class="text-4xl md:text-5xl font-bold mb-6">Encuentra los mejores repuestos automotrices en Guatemala</h2>
+                    <p class="text-xl mb-8">Conectamos proveedores, talleres mecánicos y usuarios en un solo lugar. Compara precios, califica productos y compra con confianza.</p>
+                    <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                        <button class="bg-red-primary hover:bg-red-700 px-8 py-3 rounded-md font-semibold text-lg transition-colors">
+                            <i class="fas fa-search mr-2"></i>Buscar Repuestos
+                        </button>
+                        <button class="bg-white text-blue-dark hover:bg-gray-100 px-8 py-3 rounded-md font-semibold text-lg transition-colors">
+                            <i class="fas fa-store mr-2"></i>Vender Productos
+                        </button>
+                    </div>
+                </div>
+                <div class="md:w-1/2">
+                    <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/10384d88-1d6b-4be8-a718-2dbb59f4b3ff.png" alt="Dashboard moderno de marketplace automotriz mostrando diversos repuestos de auto organizados por categorías con interfaz limpia y profesional" class="rounded-xl shadow-2xl w-full">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search Section -->
+    <section class="py-12 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto">
+                <h3 class="text-2xl font-semibold text-center mb-6 text-blue-dark">Buscador Inteligente de Repuestos</h3>
+                <div class="relative">
+                    <input type="text" placeholder="Buscar por número OEM, nombre del repuesto, marca o modelo..." class="w-full px-6 py-4 border border-gray-300 rounded-full search-input pr-16 focus:outline-none focus:ring-2 focus:ring-blue-medium">
+                    <button class="absolute right-2 top-2 bg-blue-dark text-white p-2 rounded-full hover:bg-blue-800 transition-colors">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+                <div class="mt-4 flex flex-wrap gap-2">
+                    <span class="bg-gray-100 px-3 py-1 rounded-full text-sm text-gray-600">Toyota</span>
+                    <span class="bg-gray-100 px-3 py-1 rounded-full text-sm text-gray-600">Honda</span>
+                    <span class="bg-gray-100 px-3 py-1 rounded-full text-sm text-gray-600">Nissan</span>
+                    <span class="bg-gray-100 px-3 py-1 rounded-full text-sm text-gray-600">Motor</span>
+                    <span class="bg-gray-100 px-3 py-1 rounded-full text-sm text-gray-600">Frenos</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-20 bg-gray-light">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-16 text-blue-dark">¿Cómo funciona Patches?</h2>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="bg-white p-8 rounded-2xl shadow-md text-center card-hover">
+                    <div class="w-16 h-16 bg-blue-light rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-search text-blue-dark text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">Búsqueda Inteligente</h3>
+                    <p class="text-gray-600">Encuentra repuestos por nombre, categoría o modelo de vehículo con nuestro buscador avanzado con autocompletado.</p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="bg-white p-8 rounded-2xl shadow-md text-center card-hover">
+                    <div class="w-16 h-16 bg-blue-light rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-chart-line text-blue-dark text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">Comparación de Precios</h3>
+                    <p class="text-gray-600">Compara ofertas entre múltiples proveedores y elige la mejor opción para tu presupuesto y necesidades.</p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="bg-white p-8 rounded-2xl shadow-md text-center card-hover">
+                    <div class="w-16 h-16 bg-blue-light rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-shield-alt text-blue-dark text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">Pago Seguro</h3>
+                    <p class="text-gray-600">Transacciones protegidas con las mejores pasarelas de pago. Tu seguridad es nuestra prioridad.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section id="categorias" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-16 text-blue-dark">Categorías Principales</h2>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Category 1 -->
+                <div class="bg-gray-100 rounded-2xl overflow-hidden card-hover">
+                    <div class="h-48 bg-blue-medium relative">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/53998398-fb87-4e04-9261-ea34d72a5f85.png" alt="Motor de automóvil moderno con componentes brillantes y detalles técnicos visibles" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-blue-dark bg-opacity-40 flex items-center justify-center">
+                            <i class="fas fa-cog text-white text-4xl"></i>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">Motor</h3>
+                        <p class="text-gray-600">Partes esenciales del motor y componentes relacionados</p>
+                    </div>
+                </div>
+
+                <!-- Category 2 -->
+                <div class="bg-gray-100 rounded-2xl overflow-hidden card-hover">
+                    <div class="h-48 bg-blue-medium relative">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/2f48fc6e-9494-4446-a957-5f9b5ff4a91c.png" alt="Sistema de suspensión automotriz con amortiguadores y componentes metálicos en primer plano" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-blue-dark bg-opacity-40 flex items-center justify-center">
+                            <i class="fas fa-car text-white text-4xl"></i>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">Suspensión</h3>
+                        <p class="text-gray-600">Amortiguadores, resortes y componentes de suspensión</p>
+                    </div>
+                </div>
+
+                <!-- Category 3 -->
+                <div class="bg-gray-100 rounded-2xl overflow-hidden card-hover">
+                    <div class="h-48 bg-blue-medium relative">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/859ab894-5915-42b7-8a7a-705ae363280d.png" alt="Sistema de frenos automotrices con discos, pastillas y componentes de seguridad visibles" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-blue-dark bg-opacity-40 flex items-center justify-center">
+                            <i class="fas fa-tachometer-alt text-white text-4xl"></i>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">Frenos</h3>
+                        <p class="text-gray-600">Sistemas de frenado y componentes de seguridad</p>
+                    </div>
+                </div>
+
+                <!-- Category 4 -->
+                <div class="bg-gray-100 rounded-2xl overflow-hidden card-hover">
+                    <div class="h-48 bg-blue-medium relative">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/5b50d20a-843d-40fb-8cfc-e4afc693124a.png" alt="Sistema eléctrico automotriz con cableado, batería y componentes electrónicos organizados" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-blue-dark bg-opacity-40 flex items-center justify-center">
+                            <i class="fas fa-bolt text-white text-4xl"></i>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">Eléctricos</h3>
+                        <p class="text-gray-600">Componentes eléctricos y sistemas electrónicos</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-12">
+                <button class="bg-blue-dark hover:bg-blue-800 text-white px-8 py-3 rounded-md font-semibold transition-colors">
+                    Ver Todas las Categorías
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- User Types Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-16 text-blue-dark">Para Todos los Usuarios</h2>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Proveedores -->
+                <div id="proveedores" class="bg-white p-8 rounded-2xl shadow-md card-hover">
+                    <div class="w-20 h-20 bg-blue-light rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-store text-blue-dark text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-4 text-center">Proveedores</h3>
+                    <ul class="space-y-3 text-gray-600">
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                            Registro con validación de negocio
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                            Panel para gestión de productos
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                            Control de inventario y envíos
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                            Planes de membresía escalables
+                        </li>
+                    </ul>
+                    <div class="text-center mt-6">
+                        <button class="bg-blue-dark hover:bg-blue-800 text-white px-6 py-2 rounded-md font-semibold transition-colors">
+                            Registrarse como Proveedor
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Talleres -->
+                <div id="talleres" class="bg-white p-8 rounded-2xl shadow-md card-hover">
+                    <div class="w-20 h-20 bg-blue-light rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-tools text-blue-dark text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-4 text-center">Talleres Mecánicos</h3>
+                    <ul class="space-y-3 text-gray-600">
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                            Registro rápido con datos del taller
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                            Acceso a comparación de precios
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                            Pedidos recurrentes y descuentos
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                            Herramientas de análisis y reportes
+                        </li>
+                    </ul>
+                    <div class="text-center mt-6">
+                        <button class="bg-blue-dark hover:bg-blue-800 text-white px-6 py-2 rounded-md font-semibold transition-colors">
+                            Registrarse como Taller
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Usuarios Individuales -->
+                <div class="bg-white p-8 rounded-2xl shadow-md card-hover">
+                    <div class="w-20 h-20 bg-blue-light rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-user text-blue-dark text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-4 text-center">Usuarios Individuales</h3>
+                    <ul class="space-y-3 text-gray-600">
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                            Registro básico con correo o teléfono
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                            Navegación fácil por categorías
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                            Comparación de precios entre vendedores
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                            Pago seguro desde la plataforma
+                        </li>
+                    </ul>
+                    <div class="text-center mt-6">
+                        <button class="bg-blue-dark hover:bg-blue-800 text-white px-6 py-2 rounded-md font-semibold transition-colors">
+                            Crear Cuenta
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Request Flow Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-16 text-blue-dark">Cómo Solicitar Repuestos</h2>
+            
+            <div class="grid md:grid-cols-4 gap-8">
+                <!-- Step 1 -->
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-blue-dark text-white rounded-full flex items-center justify-center mx-auto mb-4 text-2xl font-bold">1</div>
+                    <h3 class="text-xl font-semibold mb-3">Crea tu Solicitud</h3>
+                    <p class="text-gray-600">Especifica el repuesto que necesitas con todos los detalles técnicos</p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-blue-dark text-white rounded-full flex items-center justify-center mx-auto mb-4 text-2xl font-bold">2</div>
+                    <h3 class="text-xl font-semibold mb-3">Recibe Cotizaciones</h3>
+                    <p class="text-gray-600">Los proveedores te enviarán sus mejores ofertas</p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-blue-dark text-white rounded-full flex items-center justify-center mx-auto mb-4 text-2xl font-bold">3</div>
+                    <h3 class="text-xl font-semibold mb-3">Compara y Elige</h3>
+                    <p class="text-gray-600">Selecciona la mejor opción según precio, calidad y entrega</p>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-blue-dark text-white rounded-full flex items-center justify-center mx-auto mb-4 text-2xl font-bold">4</div>
+                    <h3 class="text-xl font-semibold mb-3">Paga y Recibe</h3>
+                    <p class="text-gray-600">Pago seguro y seguimiento de tu pedido hasta la entrega</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Membership Plans -->
+    <section id="planes" class="py-20 bg-blue-dark text-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-16">Planes de Membresía</h2>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Plan Free -->
+                <div class="bg-white text-gray-800 p-8 rounded-2xl shadow-lg card-hover">
+                    <div class="text-center mb-6">
+                        <h3 class="text-2xl font-bold">Gratis</h3>
+                        <div class="text-4xl font-bold mt-4">Q0<span class="text-lg">/mes</span></div>
+                    </div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            Hasta 10 productos
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            Búsqueda básica
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            Perfil básico
+                        </li>
+                        <li class="flex items-center text-gray-400">
+                            <i class="fas fa-times text-red-500 mr-3"></i>
+                            Visibilidad prioritaria
+                        </li>
+                    </ul>
+                    <button class="w-full bg-gray-300 hover:bg-gray-400 text-gray-800 py-3 rounded-md font-semibold transition-colors">
+                        Comenzar Gratis
+                    </button>
+                </div>
+
+                <!-- Plan Standard -->
+                <div class="bg-red-primary text-white p-8 rounded-2xl shadow-lg card-hover transform scale-105">
+                    <div class="text-center mb-6">
+                        <div class="bg-white text-red-primary inline-block px-3 py-1 rounded-full text-sm font-semibold mb-2">
+                            Popular
+                        </div>
+                        <h3 class="text-2xl font-bold">Estándar</h3>
+                        <div class="text-4xl font-bold mt-4">Q199<span class="text-lg">/mes</span></div>
+                    </div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-white mr-3"></i>
+                            Hasta 50 productos
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-white mr-3"></i>
+                            Búsqueda avanzada
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-white mr-3"></i>
+                            Estadísticas básicas
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-white mr-3"></i>
+                            Visibilidad mejorada
+                        </li>
+                    </ul>
+                    <button class="w-full bg-white hover:bg-gray-100 text-red-primary py-3 rounded-md font-semibold transition-colors">
+                        Elegir Estándar
+                    </button>
+                </div>
+
+                <!-- Plan Premium -->
+                <div class="bg-white text-gray-800 p-8 rounded-2xl shadow-lg card-hover">
+                    <div class="text-center mb-6">
+                        <h3 class="text-2xl font-bold">Premium</h3>
+                        <div class="text-4xl font-bold mt-4">Q399<span class="text-lg">/mes</span></div>
+                    </div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            Productos ilimitados
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            Búsqueda premium
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            Analytics avanzados
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            Visibilidad máxima
+                        </li>
+                    </ul>
+                    <button class="w-full bg-blue-dark hover:bg-blue-800 text-white py-3 rounded-md font-semibold transition-colors">
+                        Elegir Premium
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Payment Methods -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-blue-dark">Métodos de Pago</h2>
+            
+            <div class="flex flex-wrap justify-center gap-8">
+                <div class="bg-gray-100 p-6 rounded-xl">
+                    <i class="fab fa-cc-visa text-4xl text-blue-800"></i>
+                </div>
+                <div class="bg-gray-100 p-6 rounded-xl">
+                    <i class="fab fa-cc-mastercard text-4xl text-red-600"></i>
+                </div>
+                <div class="bg-gray-100 p-6 rounded-xl">
+                    <i class="fab fa-cc-paypal text-4xl text-blue-500"></i>
+                </div>
+                <div class="bg-gray-100 p-6 rounded-xl">
+                    <i class="fab fa-cc-stripe text-4xl text-purple-600"></i>
+                </div>
+                <div class="bg-gray-100 p-6 rounded-xl">
+                    <span class="text-lg font-semibold text-gray-700">PagoGT</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-16 text-blue-dark">Lo que dicen nuestros usuarios</h2>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-white p-6 rounded-2xl shadow-md">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-blue-light rounded-full flex items-center justify-center">
+                            <i class="fas fa-user text-blue-dark"></i>
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="font-semibold">Carlos Méndez</h4>
+                            <p class="text-gray-600 text-sm">Taller Automotriz GT</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600">"Patches ha revolucionado cómo encontramos repuestos. Ahorramos tiempo y dinero comparando precios entre proveedores."</p>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="bg-white p-6 rounded-2xl shadow-md">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-blue-light rounded-full flex items-center justify-center">
+                            <i class="fas fa-user text-blue-dark"></i>
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="font-semibold">María Rodríguez</h4>
+                            <p class="text-gray-600 text-sm">Proveedora de Repuestos</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600">"Desde que uso Patches, mis ventas han aumentado un 40%. La plataforma es intuitiva y los clientes son serios."</p>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="bg-white p-6 rounded-2xl shadow-md">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-blue-light rounded-full flex items-center justify-center">
+                            <i class="fas fa-user text-blue-dark"></i>
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="font-semibold">Juan Pérez</h4>
+                            <p class="text-gray-600 text-sm">Usuario Individual</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600">"Encontré el repuesto que necesitaba para mi auto en minutos y a mejor precio que en cualquier tienda física."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contacto" class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8">
+                <!-- Company Info -->
+                <div>
+                    <div class="flex items-center space-x-2 mb-6">
+                        <div class="w-10 h-10 bg-red-primary rounded-full flex items-center justify-center">
+                            <i class="fas fa-cogs text-white"></i>
+                        </div>
+                        <h3 class="text-xl font-bold">Patches</h3>
+                    </div>
+                    <p class="text-gray-400 mb-4">Marketplace líder de repuestos automotrices en Guatemala y Latinoamérica.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-6">Enlaces Rápidos</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Sobre Nosotros</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Cómo Funciona</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Términos de Servicio</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Política de Privacidad</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Centro de Ayuda</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-6">Contacto</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li class="flex items-center">
+                            <i class="fas fa-map-marker-alt mr-3"></i>
+                            Ciudad de Guatemala, Guatemala
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone mr-3"></i>
+                            +502 1234-5678
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope mr-3"></i>
+                            info@patchesgt.com
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-6">Newsletter</h4>
+                    <p class="text-gray-400 mb-4">Suscríbete para recibir ofertas y novedades</p>
+                    <form class="space-y-3">
+                        <input type="email" placeholder="Tu correo electrónico" class="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded-md text-white placeholder-gray-400">
+                        <button type="submit" class="w-full bg-red-primary hover:bg-red-700 py-2 rounded-md font-semibold transition-colors">
+                            Suscribirse
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-400">
+                <p>© 2024 Patches - Marketplace de Repuestos Automotrices. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Menu -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuButton = document.querySelector('button:last-child');
+            const nav = document.querySelector('nav');
+            
+            mobileMenuButton.addEventListener('click', function() {
+                nav.classList.toggle('hidden');
+                nav.classList.toggle('flex');
+                nav.classList.toggle('flex-col');
+                nav.classList.toggle('absolute');
+                nav.classList.toggle('top-full');
+                nav.classList.toggle('left-0');
+                nav.classList.toggle('right-0');
+                nav.classList.toggle('bg-blue-dark');
+                nav.classList.toggle('p-4');
+                nav.classList.toggle('space-y-4');
+            });
+        });
+    </script>
+</body>
+</html>
